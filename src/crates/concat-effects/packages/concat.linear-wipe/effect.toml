@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.linear-wipe"
+name = "直线擦除"
+kind = "transition"
+category = "擦除"
+order = 10
+description = "一条直线横穿画面，并在经过后逐渐显露下一个镜头。"
+
+[[param]]
+key = "direction"
+label = "方向"
+type = "enum"
+min = 0
+max = 3
+default = 0
+values = [0, 1, 2, 3]
+labels = ["Left to Right", "Right to Left", "Top to Bottom", "Bottom to Top"]
+
+[[param]]
+key = "softness"
+label = "边缘柔化"
+min = 0
+max = 100
+default = 20
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"

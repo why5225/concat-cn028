@@ -1,0 +1,68 @@
+format = 2
+
+[effect]
+id = "concat.chroma-key"
+name = "色度抠像"
+kind = "effect"
+category = "抠像"
+order = 58
+intensity = "similarity"
+description = "移除绿色或蓝色背景，可自动识别画面中的背景颜色，也可手动取色；即使背景光照不均，也能清理主体边缘的背景色溢出。若要移除黑色背景，请使用“移除黑色”。"
+
+# 0x00B140FF: broadcast green, the screen a studio paints.
+[[param]]
+key = "color"
+label = "抠像颜色"
+type = "color"
+min = 0
+max = 4294967295
+default = 11616511
+
+[[param]]
+key = "similarity"
+label = "相似度"
+min = 1
+max = 60
+default = 30
+step = 1
+unit = "%"
+
+[[param]]
+key = "softness"
+label = "边缘柔化"
+min = 0
+max = 50
+default = 10
+step = 1
+unit = "%"
+
+[[param]]
+key = "spill"
+label = "溢色抑制"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"
+
+# The still before a broadcast green screen, for the key to take out.
+[card]
+screen = "#00b140"
+
+# The two screen keys this stands in for, keyed to the colours they took out.
+# FFmpeg's chromakey measured the distance between two colours at half the
+# scale this key does, so its similarity and softness come across doubled;
+# neither cleaned spill, so the key's starts at none.
+[[replaces]]
+id = "concat.green-screen"
+defaults = { similarity = 25, softness = 10 }
+knobs = { color = "16711935", similarity = "similarity * 2", softness = "softness * 2", spill = "0" }
+
+[[replaces]]
+id = "concat.blue-screen"
+defaults = { similarity = 25, softness = 10 }
+knobs = { color = "65535", similarity = "similarity * 2", softness = "softness * 2", spill = "0" }

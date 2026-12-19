@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.rain"
+name = "雨天"
+kind = "filter"
+category = "电影感"
+order = 38
+intensity = "haze"
+description = "阴雨天的灰蓝与湿润反光。"
+
+[[param]]
+key = "haze"
+label = "雾感"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "chill"
+label = "冷度"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

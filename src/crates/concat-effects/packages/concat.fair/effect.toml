@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.fair"
+name = "白皙"
+kind = "filter"
+category = "人像"
+order = 21
+intensity = "brighten"
+description = "把肤色提亮压红的柔和自然人像调。"
+
+[[param]]
+key = "brighten"
+label = "提亮"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "even"
+label = "匀肤"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

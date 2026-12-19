@@ -1,0 +1,23 @@
+format = 2
+
+[effect]
+id = "concat.whip-pan"
+name = "甩镜转场"
+kind = "transition"
+category = "擦除"
+order = 14
+description = "摄影机以极快速度横向甩动，使画面产生强烈拖影，并在运动结束时切换到下一个镜头。"
+
+[[param]]
+key = "speed"
+label = "速度"
+min = 20
+max = 100
+default = 80
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+xfade = "slideleft"
+fallback = "slideleft"

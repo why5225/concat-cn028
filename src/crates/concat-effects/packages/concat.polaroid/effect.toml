@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.polaroid"
+name = "拍立得"
+kind = "filter"
+category = "复古"
+order = 41
+intensity = "fade"
+description = "一次成像的偏色与低对比。"
+
+[[param]]
+key = "fade"
+label = "褪色"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "warmth"
+label = "暖度"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

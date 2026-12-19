@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.daydream"
+name = "白日梦"
+kind = "filter"
+category = "电影感"
+order = 35
+intensity = "haze"
+description = "梦一样轻柔的低对比与暖雾。"
+
+[[param]]
+key = "haze"
+label = "朦胧"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[[param]]
+key = "warmth"
+label = "暖度"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

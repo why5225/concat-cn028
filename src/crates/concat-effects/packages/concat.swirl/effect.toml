@@ -1,0 +1,23 @@
+format = 2
+
+[effect]
+id = "concat.swirl"
+name = "漩涡转场"
+kind = "transition"
+category = "旋转"
+shelves = ["扭曲与故障"]
+order = 7
+description = "两个镜头围绕画面中心像水流般旋转扭曲，下一个镜头从漩涡中逐渐展开。"
+
+[[param]]
+key = "twist"
+label = "扭曲强度"
+min = 0
+max = 100
+default = 70
+step = 1
+unit = "%"
+
+[transition]
+entry = "effect.wgsl"
+fallback = "cross-fade"

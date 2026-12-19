@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.marquee"
+name = "灯牌"
+kind = "filter"
+category = "风格化"
+order = 52
+intensity = "lights"
+description = "剧院灯牌般的饱和暖光与浓黑。"
+
+[[param]]
+key = "lights"
+label = "灯光"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "depth"
+label = "压暗"
+min = 0
+max = 100
+default = 40
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

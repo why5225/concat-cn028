@@ -1,0 +1,32 @@
+format = 2
+
+[effect]
+id = "concat.midnight"
+name = "午夜"
+kind = "filter"
+category = "电影感"
+order = 37
+intensity = "depth"
+description = "深夜蓝黑压暗的冷调夜色。"
+
+[[param]]
+key = "depth"
+label = "压暗"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "grain"
+label = "颗粒"
+min = 0
+max = 100
+default = 25
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"
